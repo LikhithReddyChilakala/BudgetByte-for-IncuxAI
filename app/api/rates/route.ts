@@ -4,7 +4,7 @@ const FRANKFURTER_BASE_URL = "https://api.frankfurter.app";
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
-    const from = searchParams.get("from") || "USD";
+    const from = searchParams.get("from") || "INR";
 
     try {
         const res = await fetch(`${FRANKFURTER_BASE_URL}/latest?from=${from}`, {

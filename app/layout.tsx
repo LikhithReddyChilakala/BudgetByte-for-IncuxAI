@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Outfit, Inter, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 
 // The Outfit font for headings and massive amounts
@@ -31,13 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("dark", "font-sans", geist.variable)}>
+    <html lang="en" className={cn("font-sans", geist.variable)}>
       <body
-        className={`${inter.variable} ${outfit.variable} antialiased bg-[#09090B] text-[#FAFAFA] min-h-screen selection:bg-[#3B82F6]/30`}
+        className={`${inter.variable} ${outfit.variable} antialiased bg-[#0B0F19] text-[#F8FAFC] min-h-screen selection:bg-indigo-500/30`}
       >
-        <main className="max-w-[1280px] mx-auto p-4 md:p-8">
+        <div className="fixed inset-0 bg-noise z-0 pointer-events-none mix-blend-overlay"></div>
+        <main className="relative z-10 max-w-6xl mx-auto px-6 py-6 md:py-10">
           {children}
         </main>
+        <Toaster />
       </body>
     </html>
   );

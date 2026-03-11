@@ -1,65 +1,111 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import ExpenseForm from "@/components/dashboard/ExpenseForm";
+import TotalSpentCard from "@/components/dashboard/TotalSpentCard";
+import CategoryChart from "@/components/dashboard/CategoryChart";
+import TransactionList from "@/components/dashboard/TransactionList";
+import SpendingInsightCard from "@/components/dashboard/SpendingInsightCard";
+import Footer from "@/components/layout/Footer"; // Added import for Footer
+
+export default function Dashboard() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="w-full h-full flex flex-col">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.15),transparent_40%)]" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_bottom,rgba(77,150,255,0.08),transparent_40%)]" />
+
+      <header className="mb-10 mt-4 md:mt-8 space-y-1 relative z-10">
+        <motion.h1
+          initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}
+          className="text-3xl font-[family-name:var(--font-outfit)] font-semibold tracking-tight text-[#F8FAFC] flex items-center gap-3"
+        >
+          <span className="bg-[#6366F1] text-white px-2 py-0.5 rounded-md text-xl tracking-tighter">BB</span>
+          BudgetByte
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
+          className="text-[#9CA3AF] text-sm tracking-wide"
+        >
+          Visually analyze where your money goes. No friction.
+        </motion.p>
+      </header>
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.08
+            }
+          }
+        }}
+        className="flex flex-col gap-6"
+      >
+        <motion.div
+          variants={{
+            hidden: { opacity: 0, y: 12 },
+            visible: { opacity: 1, y: 0 }
+          }}
+          transition={{ duration: 0.35 }}
+          className="relative z-10 mb-2"
+        >
+          <SpendingInsightCard />
+        </motion.div>
+
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-min">
+          {/* Top Left: Input Hub */}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.35 }}
+            className="md:col-span-1 h-full"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <ExpenseForm />
+          </motion.div>
+
+          {/* Top Right: The Hero Metric */}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.35 }}
+            className="md:col-span-2 h-full"
           >
-            Documentation
-          </a>
+            <TotalSpentCard />
+          </motion.div>
+
+          {/* Bottom Left: The Visualizer */}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.35 }}
+            className="md:col-span-2 md:h-auto h-[400px]"
+          >
+            <CategoryChart />
+          </motion.div>
+
+          {/* Bottom Right: The Pulse */}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.35 }}
+            className="md:col-span-1 md:h-auto h-[400px]"
+          >
+            <TransactionList />
+          </motion.div>
         </div>
-      </main>
+      </motion.div>
+
+      <Footer /> {/* Added Footer component */}
     </div>
   );
 }
